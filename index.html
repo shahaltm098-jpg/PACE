@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f4">
+<title>PACE — Business, Simplified.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&display=swap');
+:root{--bg:#f6f6f4;--card:#fff;--text:#191919;--muted:#777872;--line:#e7e7e3;--green:#2f8a63}
+body.dark{--bg:#111210;--card:#1b1c19;--text:#f5f5f0;--muted:#a0a199;--line:#30312c;--green:#69c497}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .3s,color .3s;padding:env(safe-area-inset-top) 0 calc(90px + env(safe-area-inset-bottom))}
+main{max-width:980px;margin:auto;padding:18px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:11px 16px;font-weight:700;font-size:13px;transition:transform .2s}
+button:active{transform:scale(.95)}
+.dark-btn{background:var(--text);color:var(--card)}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:980px;margin:auto;padding:14px 18px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-1px}
+h1{font-size:clamp(34px,8vw,68px);letter-spacing:-.05em;line-height:1.05}
+h2{font-size:24px;letter-spacing:-.04em;margin:8px 0 14px}
+p,small{color:var(--muted);line-height:1.6}
+.hero{text-align:center;padding:60px 0}.hero p{margin:18px auto 24px;max-width:460px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:18px;margin-bottom:12px}
+.grid .card{margin:0}.big{display:block;font-size:26px;margin-top:8px}
+.row{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row>div{flex:1;min-width:0;overflow-wrap:anywhere}.row small{display:block}
+input,select{width:100%;padding:13px;border-radius:11px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.bars{display:flex;gap:8px;height:140px;align-items:flex-end;margin-top:14px}
+.bars div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.bars i{display:block;background:var(--green);border-radius:6px 6px 0 0;margin-bottom:5px;transform-origin:bottom;animation:grow .8s cubic-bezier(.2,.8,.2,1) both}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav button{border:0;flex:1;max-width:130px;padding:10px 2px;font-size:12px;color:var(--muted)}
+nav button.on{background:var(--bg);color:var(--text)}
+dialog{margin:auto;width:min(420px,92vw);border:0;border-radius:20px;padding:22px;background:var(--card);color:var(--text)}
+dialog[open]{animation:up .3s ease}dialog::backdrop{background:#0007}
+.enter{animation:up .35s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:.6s cubic-bezier(.2,.8,.2,1)}.reveal.in{opacity:1;transform:none}
+#toast{position:fixed;left:50%;bottom:100px;translate:-50% 0;background:var(--text);color:var(--card);padding:12px 18px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.3s;z-index:9}
+#toast.show{opacity:1}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#themeBtn{width:42px;height:42px;padding:0;display:grid;place-items:center}
+#themeBtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav[hidden]{display:none}
+@media(min-width:900px){
+body{padding-bottom:40px}
+header,main{max-width:1180px;padding-left:36px;padding-right:36px}
+body:has(nav:not([hidden])){padding-left:230px}
+body:has(nav:not([hidden])) header{justify-content:flex-end}
+body:has(nav:not([hidden])) header .brand{display:none}
+nav{top:0;right:auto;width:230px;flex-direction:column;justify-content:flex-start;gap:6px;padding:24px 16px;border-top:0;border-right:1px solid var(--line)}
+nav::before{content:"PACE";font-size:23px;font-weight:800;letter-spacing:-1px;padding:0 14px 26px}
+nav button{flex:none;max-width:none;text-align:left;padding:13px 14px;font-size:14px}
+.hero{padding:100px 0 80px}
+#app[data-v=dash]{display:grid;grid-template-columns:1.5fr 1fr;gap:0 16px;align-items:start}
+#app[data-v=dash]>h2,#app[data-v=dash]>.grid{grid-column:1/-1}
+#app[data-v=dash]>.grid{grid-template-columns:repeat(4,1fr)}
+#app[data-v=auth],#app[data-v=settings],#app[data-v=privacy],#app[data-v=terms],#app[data-v=help]{max-width:720px}
+#app[data-v=auth]{max-width:500px;padding-top:50px}
+.bars{gap:18px}
+#toast{bottom:30px}
+}
+@media(hover:hover){button:hover{border-color:var(--green)}.card{transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .2s}.card:hover{border-color:var(--muted)}}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-content:center;background:var(--bg);transition:opacity .5s,transform .5s;perspective:700px}
+#splash.out{opacity:0;transform:scale(1.12);pointer-events:none}
+#splash div{display:flex;font-size:clamp(64px,19vw,150px);font-weight:800;animation:join 1s 2.1s cubic-bezier(.2,.8,.2,1) both}
+#splash span{display:inline-block;animation:drop .8s cubic-bezier(.2,1.4,.4,1) both,flip .7s 1.3s ease-in-out}
+#splash span:nth-child(2){animation-name:left,flip;animation-delay:.15s,1.4s}
+#splash span:nth-child(3){animation-name:spin,flip;animation-delay:.3s,1.5s}
+#splash span:nth-child(4){animation-name:zoom,flip;animation-delay:.45s,1.6s}
+#splash i{height:5px;border-radius:5px;background:var(--green);animation:line .7s 2.4s both}
+@keyframes drop{from{opacity:0;transform:translateY(-120px)}}
+@keyframes left{from{opacity:0;transform:translateX(-120px)}}
+@keyframes spin{from{opacity:0;transform:rotate(-360deg) scale(.2)}}
+@keyframes zoom{from{opacity:0;transform:scale(3.5);filter:blur(12px)}}
+@keyframes flip{50%{transform:rotateY(180deg) translateY(-18px);color:var(--green)}to{transform:rotateY(360deg)}}
+@keyframes join{0%{letter-spacing:-.04em}45%{letter-spacing:.3em}100%{letter-spacing:-.04em}}
+@keyframes line{from{width:0;margin:0 50%}}
+</style></head><body>
+<div id="splash" role="img" aria-label="PACE"><div aria-hidden="true"><span>P</span><span>A</span><span>C</span><span>E</span></div><i></i></div>
+<header><div class="brand">PACE</div><button data-a="theme" id="themeBtn" aria-label="Switch to dark mode"></button></header>
+<main id="app"></main>
+<nav id="nav" hidden></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const load=()=>{try{return JSON.parse(localStorage.getItem('vyro2'))}catch(e){return null}};
+const blank=()=>({user:null,dark:false,cur:'₹',customers:[],orders:[],products:[],log:[]});
+let db={...blank(),...load()},view='home',logged=sessionStorage.getItem('vyroIn')==='1',q='';
+const save=()=>{try{localStorage.setItem('vyro2',JSON.stringify(db))}catch(e){toast('Could not save. Storage is full or blocked.')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const money=n=>db.cur+Number(n).toLocaleString('en-IN');
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2500)}
+const log=t=>{db.log.unshift({id:Date.now(),t,d:new Date().toLocaleString(),s:false});db.log=db.log.slice(0,100)};
+async function hash(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const btn=(a,l,c='',x='')=>`<button class="${c}" data-a="${a}" ${x}>${l}</button>`;
+const card=h=>`<div class="card reveal">${h}</div>`;
+const field=(n,p,t='text',v='')=>`<input name="${n}" placeholder="${p}" aria-label="${p}" type="${t}" value="${esc(v)}" ${t==='number'?'min="0" step="any"':''} required>`;
+const row=(t,s,r='')=>`<div class="row"><div><b>${esc(t)}</b><small>${esc(s)}</small></div>${r}</div>`;
+
+function list(type){
+  const items=db[type].filter(i=>JSON.stringify(i).toLowerCase().includes(q));
+  return items.map(i=>row(i.name,
+    type==='customers'?i.info:type==='products'?money(i.price)+', stock '+i.stock:money(i.amount)+', '+i.date,
+    (type==='orders'?btn('paid',i.paid?'Paid':'Pending','',`data-id="${i.id}"`):'')+btn('del','✕','',`data-type="${type}" data-id="${i.id}" aria-label="Delete"`))).join('')||`<p>Nothing here yet. Tap Add to create one.</p>`;
+}
+
+const views={
+home:()=>`<section class="hero"><h1>Business, simplified.</h1><p>Customers, orders and products in one place.</p>${btn('go',logged?'Open dashboard':'Get started','dark-btn',`data-v="${logged?'dash':'auth'}"`)}</section>
+<div class="grid">${[['Analytics','See sales for the last 7 days.'],['Customers','Keep contacts organised.'],['Orders','Track paid and pending amounts.'],['Backup','Export your data any time.']].map(f=>card(`<h3>${f[0]}</h3><p>${f[1]}</p>`)).join('')}</div>${links()}`,
+auth:()=>card(`<h2>${db.user?'Welcome back':'Create your account'}</h2><form data-f="auth">${db.user?'':field('name','Your name')}${field('email','Email','email')}${field('pass','Password (6+ characters)','password')}<button class="dark-btn">${db.user?'Log in':'Create account'}</button></form><p>This account and its data stay on this device.</p>`)+links(),
+dash:()=>{
+  const paid=db.orders.filter(o=>o.paid),sum=a=>a.reduce((n,o)=>n+o.amount,0);
+  const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{l:d.toLocaleDateString('en',{weekday:'short'}),v:sum(db.orders.filter(o=>o.date===d.toDateString()))}});
+  const max=Math.max(1,...days.map(d=>d.v));
+  return `<h2>Hello, ${esc(db.user.name)}</h2><div class="grid">${[['Revenue',money(sum(paid))],['Pending',money(sum(db.orders)-sum(paid))],['Orders',db.orders.length],['Customers',db.customers.length]].map(s=>card(`<small>${s[0]}</small><b class="big">${esc(s[1])}</b>`)).join('')}</div>`
+  +card(`<b>Sales, last 7 days</b><div class="bars">${days.map(d=>`<div><i style="height:${d.v/max*100}px"></i>${d.l}</div>`).join('')}</div>`)
+  +card(`<b>Recent activity</b>${db.log.slice(0,4).map(l=>row(l.t,l.d)).join('')||'<p>Your actions will appear here.</p>'}`+btn('go','History and saved','',`data-v="history"`))},
+history:()=>card(`<h2>History and saved</h2>${db.log.map(l=>row(l.t,l.d,btn('star',l.s?'★':'☆','',`data-id="${l.id}" aria-label="Save"`))).join('')||'<p>No activity yet.</p>'}`),
+settings:()=>card(`<h2>Profile</h2><form data-f="profile">${field('name','Name','text',db.user.name)}${field('email','Email','email',db.user.email)}<button class="dark-btn">Save changes</button></form>`)
+ +card(`<h2>Preferences</h2><select data-c="cur" aria-label="Currency">${['₹','$','€','£','AED '].map(c=>`<option ${c===db.cur?'selected':''}>${c}</option>`).join('')}</select>${btn('export','Export backup')} <label>Restore backup<input type="file" accept=".json" data-c="import"></label>`)
+ +card(`<h2>Plan</h2>${row('Free','All current features','<b>Active</b>')}${row('Pro','Paid plans are not available yet')}`)
+ +card(`${btn('logout','Log out')} ${btn('wipe','Delete account and data')}`)+links(),
+privacy:()=>card(`<h2>Privacy policy</h2><p>PACE stores your profile and business records only on this device. We do not collect, sell or share them. Fonts load from Google Fonts, which receives your IP address. Delete everything from Settings, or by clearing the app’s storage. Contact: support@example.com</p>`)+links(),
+terms:()=>card(`<h2>Terms of use</h2><p>You are responsible for the records you enter and for keeping backups. The app is provided as is, without warranty. Do not use it for unlawful activity.</p>`)+links(),
+help:()=>card(`<h2>Help</h2>${row('Move to a new phone','Export a backup, then restore it there.')}${row('Forgot password','It cannot be recovered. Keep it safe.')}${row('Contact','support@example.com')}`)+links()
+};
+['customers','orders','products'].forEach(t=>views[t]=()=>`<h2>${t[0].toUpperCase()+t.slice(1)}</h2><input data-c="search" placeholder="Search" aria-label="Search" value="${esc(q)}">${btn('add','Add','dark-btn',`data-type="${t}"`)}<div class="card enter" id="list" style="margin-top:12px">${list(t)}</div>`);
+function links(){return `<p style="text-align:center">${['home','privacy','terms','help'].map(v=>btn('go',v,'',`data-v="${v}"`)).join(' ')}</p>`}
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+function render(anim){
+  document.body.classList.toggle('dark',db.dark);
+  $('meta[name=theme-color]').content=db.dark?'#111210':'#f6f6f4';
+  const t=$('#themeBtn');
+  t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+(db.dark?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>':'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>')+'</svg>';
+  t.setAttribute('aria-label',db.dark?'Switch to light mode':'Switch to dark mode');
+  if(!logged&&['dash','customers','orders','products','history','settings'].includes(view))view='auth';
+  const a=$('#app');a.innerHTML=views[view]();a.dataset.v=view;
+  a.className='';if(anim){void a.offsetWidth;a.className='enter'}
+  document.querySelectorAll('.reveal').forEach(e=>anim?io.observe(e):e.classList.add('in'));
+  $('#nav').hidden=!logged;
+  $('#nav').innerHTML=[['dash','Home'],['customers','Customers'],['orders','Orders'],['products','Products'],['settings','Settings']].map(n=>btn('go',n[1],view===n[0]?'on':'',`data-v="${n[0]}"`)).join('');
+}
+function go(v){view=v;q='';render(true);scrollTo(0,0);if(history.state!==v)history.pushState(v,'')}
+addEventListener('popstate',e=>{view=e.state||'home';q='';render(true)});
+
+function ask(html){const d=$('#dlg');d.innerHTML=html;d.showModal()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;
+  const {a,v,type,id}=b.dataset;
+  if(a==='go')return go(v);
+  if(a==='close')return $('#dlg').close();
+  if(a==='theme')db.dark=!db.dark;
+  if(a==='add')return ask(`<h2>Add ${type.slice(0,-1)}</h2><form data-f="${type}">${field('name',type==='orders'?'Customer name':'Name')}${type==='customers'?field('info','Phone or email'):type==='orders'?field('amount','Amount','number'):field('price','Price','number')+field('stock','Stock','number')}<button class="dark-btn">Save</button> ${btn('close','Cancel','','type="button"')}</form>`);
+  if(a==='del')return ask(`<h2>Delete this record?</h2><p>This cannot be undone.</p>${btn('yes','Delete','dark-btn',`data-type="${type}" data-id="${id}"`)} ${btn('close','Cancel')}`);
+  if(a==='yes'){db[type]=db[type].filter(x=>x.id!=id);log('Deleted a record from '+type);$('#dlg').close()}
+  if(a==='paid'){const o=db.orders.find(x=>x.id==id);o.paid=!o.paid;log(o.name+' order marked '+(o.paid?'paid':'pending'))}
+  if(a==='star'){const l=db.log.find(x=>x.id==id);l.s=!l.s}
+  if(a==='export')return exportData();
+  if(a==='logout'){logged=false;sessionStorage.removeItem('vyroIn');return go('home')}
+  if(a==='wipe')return ask(`<h2>Delete everything?</h2><p>Your account and all records will be erased from this device.</p>${btn('wipeyes','Delete everything','dark-btn')} ${btn('close','Cancel')}`);
+  if(a==='wipeyes'){localStorage.removeItem('vyro2');sessionStorage.clear();db=blank();logged=false;$('#dlg').close();go('home');return toast('Account deleted.')}
+  save();render();
+});
+document.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const f=e.target.dataset.f,d=Object.fromEntries(new FormData(e.target));
+  for(const k in d)if(k!=='pass')d[k]=d[k].trim();
+  if(f==='auth'){
+    if(d.pass.length<6)return toast('Password needs 6 or more characters.');
+    const h=await hash(d.email.toLowerCase()+d.pass);
+    if(!db.user)db.user={name:d.name,email:d.email,h};
+    else if(db.user.h!==h)return toast('Email or password is wrong.');
+    logged=true;sessionStorage.setItem('vyroIn','1');save();return go('dash');
+  }
+  if(f==='profile'){
+    if(d.email!==db.user.email)return toast('Email is your login and cannot be changed.');
+    db.user.name=d.name;toast('Profile saved.');
+  }else{
+    ['amount','price','stock'].forEach(k=>{if(k in d)d[k]=+d[k]});
+    db[f].unshift({...d,id:Date.now(),date:new Date().toDateString(),paid:false});
+    log('Added '+d.name+' to '+f);$('#dlg').close();toast('Saved.');
+  }
+  save();render();
+});
+document.addEventListener('input',e=>{if(e.target.dataset.c==='search'){q=e.target.value.toLowerCase();$('#list').innerHTML=list(view)}});
+document.addEventListener('change',async e=>{
+  const c=e.target.dataset.c;
+  if(c==='cur'){db.cur=e.target.value;save()}
+  if(c==='import'){
+    try{
+      const x=JSON.parse(await e.target.files[0].text());
+      const ok=['customers','orders','products','log'].every(k=>Array.isArray(x[k])&&x[k].every(i=>Number.isFinite(i.id)));
+      if(!ok)throw 0;
+      ['customers','orders','products','log','cur'].forEach(k=>db[k]=x[k]);save();toast('Backup restored.');
+    }catch(err){toast('That file is not a PACE backup.')}
+  }
+});
+async function exportData(){
+  const {user,...data}=db;
+  const file=new File([JSON.stringify(data)],'pace-backup.json',{type:'application/json'});
+  if(navigator.canShare?.({files:[file]}))return navigator.share({files:[file]}).catch(()=>{});
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;a.click();
+}
+history.replaceState('home','');render(true);
+const sp=$('#splash'),endSplash=()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)};
+sp.onclick=endSplash;
+setTimeout(endSplash,matchMedia('(prefers-reduced-motion:reduce)').matches?600:3300);
+</script>
+</body></html>
